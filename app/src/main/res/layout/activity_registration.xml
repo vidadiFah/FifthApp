@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".RegistrationActivity">
+
+
+    <ImageView
+        android:id="@+id/textFieldBg1"
+        android:layout_width="350dp"
+        android:layout_height="64dp"
+        android:src="@drawable/ic_text_fieldd"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="140dp"/>
+
+    <TextView
+        android:id="@+id/textHint1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Email Address"
+        android:textSize="18sp"
+        android:layout_marginStart="30dp"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg1"
+        app:layout_constraintTop_toTopOf="@id/textFieldBg1"
+        app:layout_constraintBottom_toBottomOf="@id/textFieldBg1"/>
+
+
+    <EditText
+        android:id="@+id/editText1"
+        android:layout_width="306dp"
+        android:layout_height="wrap_content"
+        android:textSize="19sp"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg1"
+        app:layout_constraintEnd_toEndOf="@id/textFieldBg1"
+        app:layout_constraintTop_toTopOf="@id/textFieldBg1"
+        app:layout_constraintBottom_toBottomOf="@id/textFieldBg1"/>
+
+
+    <ImageView
+        android:id="@+id/textFieldBg2"
+        android:layout_width="350dp"
+        android:layout_height="64dp"
+        android:src="@drawable/ic_text_fieldd"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg1"
+        app:layout_constraintEnd_toEndOf="@id/textFieldBg1"
+        app:layout_constraintTop_toBottomOf="@id/textFieldBg1"
+        android:layout_marginTop="18dp"/>
+
+    <TextView
+        android:id="@+id/textHint2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password"
+        android:textSize="18sp"
+        android:layout_marginStart="30dp"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg2"
+        app:layout_constraintTop_toTopOf="@id/textFieldBg2"
+        app:layout_constraintBottom_toBottomOf="@id/textFieldBg2"/>
+
+
+    <EditText
+        android:id="@+id/editText2"
+        android:layout_width="306dp"
+        android:layout_height="wrap_content"
+        android:textSize="19sp"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg2"
+        app:layout_constraintEnd_toEndOf="@id/textFieldBg2"
+        app:layout_constraintTop_toTopOf="@id/textFieldBg2"
+        app:layout_constraintBottom_toBottomOf="@id/textFieldBg2"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Forgot Password?"
+        android:textSize="18sp"
+        android:textColor="@color/red"
+        app:layout_constraintTop_toBottomOf="@id/textFieldBg2"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg2"
+        android:layout_marginTop="18dp"/>
+
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/logInButton"
+        android:layout_width="350dp"
+        android:layout_height="64dp"
+        app:cornerRadius="14dp"
+        android:text="Log in"
+        android:textSize="18sp"
+        android:backgroundTint="@color/red"
+        app:layout_constraintStart_toStartOf="@id/textFieldBg1"
+        app:layout_constraintEnd_toEndOf="@id/textFieldBg1"
+        app:layout_constraintTop_toBottomOf="@id/textFieldBg2"
+        android:layout_marginTop="80dp"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

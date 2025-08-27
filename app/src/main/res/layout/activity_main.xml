@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/longStroke"
+        android:layout_width="30dp"
+        android:layout_height="10dp"
+        android:src="@drawable/ic_long_stroke"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="50dp"
+        android:layout_marginStart="40dp"/>
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="5dp"
+        android:src="@drawable/ic_short_stroke"
+        app:layout_constraintEnd_toEndOf="@id/longStroke"
+        app:layout_constraintStart_toStartOf="@id/longStroke"
+        app:layout_constraintTop_toBottomOf="@id/longStroke"
+        android:layout_marginEnd="10dp"/>
+    
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/avatar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/longStroke"
+        app:layout_constraintBottom_toBottomOf="@id/longStroke"
+        android:layout_marginEnd="40dp"
+        android:layout_marginTop="10dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose the"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@id/longStroke"
+        app:layout_constraintStart_toStartOf="@id/longStroke"
+        android:layout_marginTop="40dp"
+        android:layout_marginStart="14dp"/>
+
+    <TextView
+        android:id="@+id/txtFoodYouLove"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Food you love"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/longStroke"
+        app:layout_constraintStart_toStartOf="@id/longStroke"
+        android:layout_marginTop="62dp"
+        android:layout_marginStart="14dp"/>
+
+    <ImageView
+        android:id="@+id/searchTextFieldBg"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:src="@drawable/ic_text_fieldd"
+        app:layout_constraintStart_toStartOf="@id/longStroke"
+        app:layout_constraintTop_toBottomOf="@id/txtFoodYouLove"
+        app:layout_constraintEnd_toEndOf="@id/avatar"
+        android:layout_marginTop="40dp"/>
+
+    <TextView
+        android:id="@+id/textHintSearch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Search"
+        android:textSize="18sp"
+        android:layout_marginStart="26dp"
+        app:layout_constraintStart_toStartOf="@id/searchTextFieldBg"
+        app:layout_constraintTop_toTopOf="@id/searchTextFieldBg"
+        app:layout_constraintBottom_toBottomOf="@id/searchTextFieldBg"/>
+
+
+    <EditText
+        android:id="@+id/editTextSearch"
+        android:layout_width="306dp"
+        android:layout_height="wrap_content"
+        android:textSize="19sp"
+        android:layout_marginStart="20dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintStart_toStartOf="@id/searchTextFieldBg"
+        app:layout_constraintEnd_toEndOf="@id/searchTextFieldBg"
+        app:layout_constraintTop_toTopOf="@id/searchTextFieldBg"
+        app:layout_constraintBottom_toBottomOf="@id/searchTextFieldBg"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="Category"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@+id/searchTextFieldBg"
+        app:layout_constraintTop_toBottomOf="@id/searchTextFieldBg"
+        android:layout_marginTop="18dp"/>
+    
+    
+    <androidx.recyclerview.widget.RecyclerView
+        android:clipToPadding="false"
+        android:paddingStart="26dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/recyclerViewCat"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchTextFieldBg"
+        android:layout_marginTop="60dp"
+        tools:listitem=""/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:clipToPadding="false"
+        android:paddingStart="26dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/recyclerViewDish"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recyclerViewCat"
+        android:layout_marginTop="60dp"
+        tools:listitem=""/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
