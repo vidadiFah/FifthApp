@@ -80,6 +80,7 @@ public class DishAdapter extends RecyclerView.Adapter<DishAdapter.DishViewHolder
             dishes.add(0, dish);
             notifyDataSetChanged();
             recyclerView.scrollToPosition(0);
+
         }
     }
 
