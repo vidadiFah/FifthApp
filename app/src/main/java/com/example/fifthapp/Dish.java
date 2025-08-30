@@ -1,6 +1,7 @@
 package com.example.fifthapp;
 
 public class Dish {
+    private boolean isSelected;
     private String name;
     private int imageResId;
     private int price;
@@ -30,5 +31,13 @@ public class Dish {
                 ", imageResId=" + imageResId +
                 ", price=" + price +
                 '}';
+    }
+
+    public boolean isSelected() {
+        return isSelected;
+    }
+
+    public void setSelected(boolean selected) {
+        isSelected = selected;
     }
 }

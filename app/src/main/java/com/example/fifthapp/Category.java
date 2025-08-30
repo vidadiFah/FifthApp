@@ -1,6 +1,7 @@
 package com.example.fifthapp;
 
 public class Category {
+    private boolean isSelected;
     private String name;
     private int imageResId;
 
@@ -23,5 +24,13 @@ public class Category {
                 "name='" + name + '\'' +
                 ", avatarUrl='" + imageResId + '\'' +
                 '}';
+    }
+
+    public boolean isSelected() {
+        return isSelected;
+    }
+
+    public void setSelected(boolean selected) {
+        isSelected = selected;
     }
 }

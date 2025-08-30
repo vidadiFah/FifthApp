@@ -6,6 +6,7 @@ import android.text.TextWatcher;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -31,25 +32,6 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
-        TextWatcher watcher = new TextWatcher() {
-            @Override
-            public void afterTextChanged(Editable editable) {}
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {}
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                if(binding.editTextSearch.length() > 0) {
-                    binding.textHintSearch.setAlpha(0);
-                } else {
-                    binding.textHintSearch.setAlpha(1);
-                }
-            }
-        };
-
-        binding.editTextSearch.addTextChangedListener(watcher);
-
-
         Category category1 = new Category("Burgers", R.drawable.ic_burger);
         Category category2 = new Category("Pizza", R.drawable.ic_pizza);
         Category category3 = new Category("Chicken", R.drawable.ic_chicken);
@@ -64,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
         categoryArrayList.add(category5);
 
 
-        CategoryAdapter categoryAdapter = new CategoryAdapter(categoryArrayList);
+        CategoryAdapter categoryAdapter = new CategoryAdapter(categoryArrayList, binding.recyclerViewCat);
 
         binding.recyclerViewCat.setAdapter(categoryAdapter);
         binding.recyclerViewCat.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -81,10 +63,31 @@ public class MainActivity extends AppCompatActivity {
         dishArrayList.add(dish3);
         dishArrayList.add(dish4);
 
-        DishAdapter dishAdapter = new DishAdapter(dishArrayList);
+        DishAdapter dishAdapter = new DishAdapter(dishArrayList, binding.recyclerViewDish);
 
         binding.recyclerViewDish.setAdapter(dishAdapter);
         binding.recyclerViewDish.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
 
+
+        binding.editTextSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable editable) {}
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                if(binding.editTextSearch.length() > 0) {
+                    binding.textHintSearch.setAlpha(0);
+                } else {
+                    binding.textHintSearch.setAlpha(1);
+                }
+
+                String query = charSequence.toString();
+                categoryAdapter.filter(query);
+                dishAdapter.filter(query);
+            }
+        });
     }
 }
